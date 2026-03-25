@@ -1,4 +1,4 @@
-export type Screen = 'home' | 'reading' | 'history' | 'fate' | 'store';
+export type Screen = 'home' | 'reading' | 'history' | 'fate' | 'store' | 'daily';
 
 export interface TarotCard {
   id: string;

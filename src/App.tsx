@@ -5,12 +5,14 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Sparkles } from 'lucide-react';
 import Layout from './components/Layout';
 import HomeView from './components/HomeView';
 import ReadingResult from './components/ReadingResult';
 import HistoryView from './components/HistoryView';
 import FateView from './components/FateView';
 import CreditStore from './components/CreditStore';
+import DailyCardView from './components/DailyCardView';
 import AuthModal from './components/AuthModal';
 import type { Screen, ReadingData } from './types';
 
@@ -47,17 +49,27 @@ export default function App() {
         return currentReading ? (
           <ReadingResult reading={currentReading} />
         ) : (
-          <HomeView
-            onReadingComplete={handleReadingComplete}
-            onAuthRequired={handleAuthRequired}
-          />
+          // 리딩이 없을 때 빈 상태 안내
+          <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
+            <Sparkles className="w-16 h-16 text-primary/30 mb-6" />
+            <h2 className="font-headline text-3xl font-bold text-on-surface mb-3">No Reading Yet</h2>
+            <p className="text-on-surface-variant max-w-md mb-8">The stars await your question. Return home and draw a card to reveal your fate.</p>
+            <button
+              onClick={() => setActiveScreen('home')}
+              className="bg-primary-container text-on-primary-container px-8 py-3 rounded-xl font-bold uppercase tracking-widest text-sm hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              Draw a Card
+            </button>
+          </div>
         );
       case 'history':
         return <HistoryView />;
       case 'fate':
-        return <FateView />;
+        return <FateView onNavigate={(screen) => setActiveScreen(screen as Screen)} />;
       case 'store':
         return <CreditStore />;
+      case 'daily':
+        return <DailyCardView />;
       default:
         return (
           <HomeView
@@ -69,7 +81,14 @@ export default function App() {
   };
 
   return (
-    <Layout activeScreen={activeScreen} onScreenChange={setActiveScreen}>
+    <Layout
+      activeScreen={activeScreen}
+      onScreenChange={setActiveScreen}
+      onLoginClick={() => {
+        setAuthModalReason('manual');
+        setShowAuthModal(true);
+      }}
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={activeScreen}

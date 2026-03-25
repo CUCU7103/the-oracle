@@ -1,7 +1,11 @@
 import { motion } from 'motion/react';
 import { Wand2, Moon, Edit3, Sun, Heart, Library, Shapes, Zap } from 'lucide-react';
 
-export default function FateView() {
+interface FateViewProps {
+  onNavigate?: (screen: string) => void;
+}
+
+export default function FateView({ onNavigate }: FateViewProps) {
   return (
     <div className="max-w-7xl mx-auto px-6 pt-12">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
@@ -13,7 +17,10 @@ export default function FateView() {
           <p className="text-on-surface/70 text-lg max-w-md mb-10 leading-relaxed">
             Whispers of the cosmos await your attention. Draw the veil and witness the path laid before you this lunar cycle.
           </p>
-          <button className="group relative inline-flex items-center justify-center px-10 py-4 bg-primary-container text-on-primary-container font-bold rounded shadow-lg overflow-hidden transition-all duration-300 hover:bg-primary hover:text-on-primary">
+          <button
+            onClick={() => onNavigate?.('daily')}
+            className="group relative inline-flex items-center justify-center px-10 py-4 bg-primary-container text-on-primary-container font-bold rounded shadow-lg overflow-hidden transition-all duration-300 hover:bg-primary hover:text-on-primary"
+          >
             <span className="relative z-10 flex items-center gap-2">
               Reveal Your Fate
               <Wand2 className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -87,12 +94,14 @@ export default function FateView() {
             <Sun className="w-10 h-10 text-secondary mb-4" />
             <h4 className="font-label font-bold text-secondary text-xs tracking-widest uppercase">Quick Draw</h4>
             <p className="text-[10px] text-secondary/60 mt-1">One card for instant clarity</p>
+            <span className="text-[8px] text-secondary/40 mt-2 uppercase tracking-widest">Coming Soon</span>
           </div>
 
           <div className="md:col-span-1 relative group overflow-hidden rounded-xl bg-surface-container p-6 flex flex-col justify-center items-center text-center">
             <Heart className="w-10 h-10 text-primary mb-4" />
             <h4 className="font-label font-bold text-primary text-xs tracking-widest uppercase">The Union</h4>
             <p className="text-[10px] text-on-surface/50 mt-1">Explore your connections</p>
+            <span className="text-[8px] text-primary/40 mt-2 uppercase tracking-widest">Coming Soon</span>
           </div>
         </div>
       </section>

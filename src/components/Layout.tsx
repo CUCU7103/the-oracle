@@ -9,9 +9,10 @@ interface LayoutProps {
   children: React.ReactNode;
   activeScreen: Screen;
   onScreenChange: (screen: Screen) => void;
+  onLoginClick?: () => void;
 }
 
-export default function Layout({ children, activeScreen, onScreenChange }: LayoutProps) {
+export default function Layout({ children, activeScreen, onScreenChange, onLoginClick }: LayoutProps) {
   const { isAuthenticated, signOut, profile } = useAuth();
 
   return (
@@ -40,10 +41,7 @@ export default function Layout({ children, activeScreen, onScreenChange }: Layou
             </button>
           ) : (
             <button
-              onClick={() => {
-                // AuthModal은 App.tsx에서 관리하므로, manual 트리거를 위해
-                // 커스텀 이벤트를 사용하거나 간단히 설정 버튼 대체
-              }}
+              onClick={() => onLoginClick?.()}
               className="p-2 text-primary/70 hover:bg-surface-container rounded-lg transition-colors"
               title="Sign In"
             >
