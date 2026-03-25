@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @playwright/mcp@latest --help)",
+      "Read(//opt/homebrew/Cellar/simdjson/4.4.2/lib/**)",
+      "Bash(brew list:*)",
+      "Bash(brew reinstall:*)",
+      "Bash(npx --version)",
+      "Bash(npx task-master:*)",
+      "mcp__task-master-ai__*",
+      "Bash(ls -la /Users/joongyu/the-oracle/.env*)",
+      "Bash(npm install:*)",
+      "Bash(npx supabase:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "mcp__plugin_playwright_playwright__browser_fill_form",
+      "mcp__plugin_playwright_playwright__browser_click",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "mcp__plugin_playwright_playwright__*",
+      "Bash(curl:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

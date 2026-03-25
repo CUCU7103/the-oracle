@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #95d3ba;
+  --color-primary-container: #064e3b;
+  --color-on-primary: #003829;
+  --color-secondary: #e9c349;
+  --color-secondary-container: #af8d11;
+  --color-on-secondary: #3c2f00;
+  --color-tertiary: #c8c8b0;
+  --color-background: #0b1326;
+  --color-surface: #0b1326;
+  --color-surface-container: #171f33;
+  --color-surface-container-low: #131b2e;
+  --color-surface-container-high: #222a3d;
+  --color-surface-container-highest: #2d3449;
+  --color-on-surface: #dae2fd;
+  --color-on-surface-variant: #bfc9c3;
+  --color-outline: #89938d;
+  --color-outline-variant: #404944;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-container/70 backdrop-blur-3xl;
+  }
+  .emerald-glow {
+    box-shadow: 0 0 30px rgba(149, 211, 186, 0.15);
+  }
+  .emerald-glow-active {
+    box-shadow: 0 0 50px rgba(149, 211, 186, 0.3);
+  }
+}
